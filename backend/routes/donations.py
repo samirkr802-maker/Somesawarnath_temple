@@ -3,13 +3,14 @@ from models_extended import (
     Donation, DonationCreate, DonationStatus, PaymentGateway
 )
 from auth import require_admin
+from email_service import send_donation_receipt
 import logging
 import os
 import hmac
 import hashlib
 import stripe
 import razorpay
-from datetime import datetime
+from datetime import datetime, timezone
 import uuid
 
 router = APIRouter()
@@ -207,20 +208,34 @@ async def verify_payment(
                 )
         
         # Update donation status
+        completed_time = datetime.now(timezone.utc)
         await db.donations.update_one(
             {"id": donation_id},
             {
                 "$set": {
                     "payment_id": payment_id,
                     "status": DonationStatus.COMPLETED,
-                    "completed_at": datetime.utcnow()
+                    "completed_at": completed_time
                 }
             }
         )
         
         logger.info(f"Payment verified successfully: {donation['receipt_number']}")
         
-        # TODO: Send email receipt here
+        # Send email receipt
+        try:
+            send_donation_receipt(
+                donor_email=donation["email"],
+                donor_name=donation["donor_name"],
+                amount=donation["amount"],
+                receipt_number=donation["receipt_number"],
+                category=donation.get("category", "general"),
+                date=completed_time
+            )
+            logger.info(f"Donation receipt emailed to {donation['email']}")
+        except Exception as email_error:
+            logger.error(f"Failed to send donation receipt email: {str(email_error)}")
+            # Don't fail the payment verification if email fails
         
         return {
             "success": True,
