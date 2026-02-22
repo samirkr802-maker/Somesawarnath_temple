@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, HTTPException, status, Depends
 from models import (
     ContactFormCreate,
     ContactForm,
@@ -15,10 +15,10 @@ import logging
 router = APIRouter()
 logger = logging.getLogger(__name__)
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# Get database instance
+def get_db():
+    from server import db
+    return db
 
 @router.post("/contact", response_model=ContactFormResponse, status_code=status.HTTP_201_CREATED)
 async def submit_contact_form(form_data: ContactFormCreate):
@@ -30,6 +30,8 @@ async def submit_contact_form(form_data: ContactFormCreate):
     - **message**: Message content (min 10 characters)
     """
     try:
+        db = get_db()
+        
         # Create contact form object
         contact_form = ContactForm(
             name=form_data.name,
@@ -69,6 +71,8 @@ async def subscribe_newsletter(subscription: NewsletterSubscribe):
     - **language**: Preferred language (en or hi)
     """
     try:
+        db = get_db()
+        
         # Check if email already subscribed
         existing_subscription = await db.newsletter_subscribers.find_one({
             "email": subscription.email
@@ -131,6 +135,7 @@ async def get_contact_forms(skip: int = 0, limit: int = 50, status_filter: str =
     - **status_filter**: Filter by status (new, read, replied)
     """
     try:
+        db = get_db()
         query = {}
         if status_filter:
             query["status"] = status_filter
@@ -139,7 +144,7 @@ async def get_contact_forms(skip: int = 0, limit: int = 50, status_filter: str =
         total = await db.contact_forms.count_documents(query)
         
         # Get forms
-        forms = await db.contact_forms.find(query).sort("created_at", -1).skip(skip).limit(limit).to_list(length=limit)
+        forms = await db.contact_forms.find(query, {"_id": 0}).sort("created_at", -1).skip(skip).limit(limit).to_list(length=limit)
         
         return {
             "success": True,
@@ -161,11 +166,13 @@ async def get_newsletter_subscribers(skip: int = 0, limit: int = 100):
     - **limit**: Maximum number of records to return
     """
     try:
+        db = get_db()
+        
         # Get total count
         total = await db.newsletter_subscribers.count_documents({"is_active": True})
         
         # Get subscribers
-        subscribers = await db.newsletter_subscribers.find({"is_active": True}).sort("subscribed_at", -1).skip(skip).limit(limit).to_list(length=limit)
+        subscribers = await db.newsletter_subscribers.find({"is_active": True}, {"_id": 0}).sort("subscribed_at", -1).skip(skip).limit(limit).to_list(length=limit)
         
         return {
             "success": True,
@@ -187,6 +194,8 @@ async def update_contact_form_status(form_id: str, new_status: str):
     - **new_status**: New status (new, read, replied)
     """
     try:
+        db = get_db()
+        
         if new_status not in ["new", "read", "replied"]:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
