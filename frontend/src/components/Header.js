@@ -1,33 +1,53 @@
 import React, { useState } from 'react';
-import { Menu, X, Globe } from 'lucide-react';
+import { Menu, X, Globe, Heart } from 'lucide-react';
 import { Button } from './ui/button';
 import { useLanguage } from '../context/LanguageContext';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { language, toggleLanguage } = useLanguage();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   const navItems = {
     en: [
-      { name: 'Home', href: '#home' },
+      { name: 'Home', href: '#home', route: '/' },
       { name: 'About', href: '#about' },
       { name: 'History', href: '#history' },
       { name: 'Darshan', href: '#darshan' },
       { name: 'Festivals', href: '#festivals' },
-      { name: 'Gallery', href: '#gallery' },
-      { name: 'Directions', href: '#directions' },
+      { name: 'Events', route: '/events' },
+      { name: 'Blog', route: '/blog' },
+      { name: 'Live Darshan', route: '/live-darshan' },
       { name: 'Contact', href: '#contact' }
     ],
     hi: [
-      { name: 'मुख्य पृष्ठ', href: '#home' },
+      { name: 'मुख्य पृष्ठ', href: '#home', route: '/' },
       { name: 'परिचय', href: '#about' },
       { name: 'इतिहास', href: '#history' },
       { name: 'दर्शन', href: '#darshan' },
       { name: 'त्यौहार', href: '#festivals' },
-      { name: 'गैलरी', href: '#gallery' },
-      { name: 'मार्ग', href: '#directions' },
+      { name: 'कार्यक्रम', route: '/events' },
+      { name: 'ब्लॉग', route: '/blog' },
+      { name: 'लाइव दर्शन', route: '/live-darshan' },
       { name: 'संपर्क', href: '#contact' }
     ]
+  };
+
+  const handleNavClick = (item) => {
+    if (item.route) {
+      navigate(item.route);
+      setIsMenuOpen(false);
+    } else if (item.href) {
+      if (isHomePage) {
+        scrollToSection(item.href);
+      } else {
+        navigate('/');
+        setTimeout(() => scrollToSection(item.href), 100);
+      }
+    }
   };
 
   const scrollToSection = (href) => {
@@ -58,16 +78,24 @@ const Header = () => {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-6">
-            {navItems[language].map((item) => (
+          <nav className="hidden lg:flex items-center space-x-4">
+            {navItems[language].map((item, index) => (
               <button
-                key={item.href}
-                onClick={() => scrollToSection(item.href)}
-                className="text-gray-700 hover:text-orange-600 font-medium transition-colors"
+                key={index}
+                onClick={() => handleNavClick(item)}
+                className="text-gray-700 hover:text-orange-600 font-medium transition-colors text-sm"
               >
                 {item.name}
               </button>
             ))}
+            <Button
+              size="sm"
+              className="bg-orange-600 hover:bg-orange-700"
+              onClick={() => navigate('/donate')}
+            >
+              <Heart className="h-4 w-4 mr-1" />
+              {language === 'en' ? 'Donate' : 'दान करें'}
+            </Button>
           </nav>
 
           {/* Language Toggle & Mobile Menu */}
