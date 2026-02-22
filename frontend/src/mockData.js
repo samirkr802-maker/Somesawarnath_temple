@@ -252,6 +252,22 @@ export const templeImages = [
   {
     url: "https://customer-assets.emergentagent.com/job_areraj-mandir/artifacts/uhqvy6qb_shiv7.jpg",
     caption: { en: "Massive gathering during festival", hi: "त्यौहार के दौरान विशाल जनसमूह" }
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_areraj-mandir/artifacts/vuh5iavk_shiv6.webp",
+    caption: { en: "Golden dome and temple architecture", hi: "स्वर्ण गुंबद और मंदिर वास्तुकला" }
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_areraj-mandir/artifacts/pfw2r9ul_shiv8.jpg",
+    caption: { en: "Traditional puja offerings with marigold garlands", hi: "गेंदे की माला के साथ पारंपरिक पूजा प्रसाद" }
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_areraj-mandir/artifacts/58u2xe05_shiv9.jpg",
+    caption: { en: "Temple courtyard with sacred structures", hi: "पवित्र संरचनाओं के साथ मंदिर आंगन" }
+  },
+  {
+    url: "https://customer-assets.emergentagent.com/job_areraj-mandir/artifacts/knhd7l6a_shiv11.webp",
+    caption: { en: "Temple entrance with devotees", hi: "श्रद्धालुओं के साथ मंदिर प्रवेश द्वार" }
   }
 ];
 

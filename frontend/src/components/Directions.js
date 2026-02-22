@@ -73,23 +73,33 @@ const Directions = () => {
           </div>
         </div>
 
-        {/* Map Placeholder */}
+        {/* Google Maps Embed */}
         <div className="mt-16 rounded-2xl overflow-hidden shadow-2xl border-2 border-orange-200">
-          <div className="bg-gradient-to-r from-orange-100 to-amber-100 p-12 text-center">
-            <MapPin className="h-16 w-16 text-orange-600 mx-auto mb-4" />
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.8825647567586!2d84.68486831503642!3d26.214444983428986!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39929f8f8f8f8f8f%3A0x8f8f8f8f8f8f8f8f!2sSomeshwar%20Nath%20Temple!5e0!3m2!1sen!2sin!4v1234567890123!5m2!1sen!2sin"
+            width="100%"
+            height="450"
+            style={{ border: 0 }}
+            allowFullScreen=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            title="Someshwar Nath Mandir Location"
+          ></iframe>
+          <div className="bg-gradient-to-r from-orange-100 to-amber-100 p-8 text-center">
+            <MapPin className="h-12 w-12 text-orange-600 mx-auto mb-3" />
             <h4 className="text-2xl font-bold text-gray-900 mb-2">
               {language === 'en' ? 'Temple Location' : 'मंदिर का स्थान'}
             </h4>
-            <p className="text-gray-700 text-lg">
+            <p className="text-gray-700 text-lg mb-4">
               {language === 'en' 
                 ? 'Someshwar Nath Mandir, Areraj, East Champaran, Bihar - 845301'
                 : 'सोमेश्वर नाथ मंदिर, अरेराज, पूर्वी चंपारण, बिहार - 845301'}
             </p>
             <a
-              href="https://maps.google.com/?q=Someshwar+Nath+Mandir+Areraj"
+              href="https://maps.app.goo.gl/PQTgqNxardTKjkcXA"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-block mt-6 px-8 py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-lg hover:shadow-lg transition-all"
+              className="inline-block px-8 py-3 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold rounded-lg hover:shadow-lg transition-all"
             >
               {language === 'en' ? 'Open in Google Maps' : 'गूगल मैप्स में खोलें'}
             </a>
