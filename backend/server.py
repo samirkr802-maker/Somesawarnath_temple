@@ -8,6 +8,7 @@ from pathlib import Path
 from routes.temple import router as temple_router
 from routes.admin_auth import router as admin_auth_router
 from routes.admin_crud import router as admin_crud_router
+from routes.donations import router as donations_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -38,6 +39,9 @@ async def root():
 
 # Include public temple routes
 api_router.include_router(temple_router, tags=["Public"])
+
+# Include public donation routes
+api_router.include_router(donations_router, prefix="/donations", tags=["Donations"])
 
 # Include admin authentication routes
 api_router.include_router(admin_auth_router, prefix="/admin/auth", tags=["Admin Auth"])
