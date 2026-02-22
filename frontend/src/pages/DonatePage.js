@@ -433,4 +433,10 @@ const DonatePageContent = () => {
   );
 };
 
+const DonatePage = () => (
+  <LanguageProvider>
+    <DonatePageContent />
+  </LanguageProvider>
+);
+
 export default DonatePage;
