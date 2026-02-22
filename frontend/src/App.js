@@ -23,6 +23,7 @@ import DonationsManagement from "./components/admin/DonationsManagement";
 import AartiTimingsManagement from "./components/admin/AartiTimingsManagement";
 import AnnouncementsManagement from "./components/admin/AnnouncementsManagement";
 import VolunteersManagement from "./components/admin/VolunteersManagement";
+import GalleryManagement from "./components/admin/GalleryManagement";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import { Toaster } from "./components/ui/sonner";
 
@@ -77,7 +78,7 @@ function App() {
               <Route path="aarti-timings" element={<AartiTimingsManagement />} />
               <Route path="announcements" element={<AnnouncementsManagement />} />
               <Route path="volunteers" element={<VolunteersManagement />} />
-              <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow"><h2 className="text-2xl font-bold mb-4">Gallery Management</h2><p>File upload functionality will be added in next update</p></div>} />
+              <Route path="gallery" element={<GalleryManagement />} />
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
           </Routes>
