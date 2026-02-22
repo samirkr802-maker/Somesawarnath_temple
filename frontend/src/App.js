@@ -20,6 +20,9 @@ import DashboardHome from "./components/admin/DashboardHome";
 import EventsManagement from "./components/admin/EventsManagement";
 import BlogManagement from "./components/admin/BlogManagement";
 import DonationsManagement from "./components/admin/DonationsManagement";
+import AartiTimingsManagement from "./components/admin/AartiTimingsManagement";
+import AnnouncementsManagement from "./components/admin/AnnouncementsManagement";
+import VolunteersManagement from "./components/admin/VolunteersManagement";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import { Toaster } from "./components/ui/sonner";
 
@@ -71,10 +74,10 @@ function App() {
               <Route path="events" element={<EventsManagement />} />
               <Route path="blogs" element={<BlogManagement />} />
               <Route path="donations" element={<DonationsManagement />} />
-              <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow">Gallery Management (Coming soon)</div>} />
-              <Route path="aarti-timings" element={<div className="p-8 bg-white rounded-lg shadow">Aarti Timings (Coming soon)</div>} />
-              <Route path="announcements" element={<div className="p-8 bg-white rounded-lg shadow">Announcements (Coming soon)</div>} />
-              <Route path="volunteers" element={<div className="p-8 bg-white rounded-lg shadow">Volunteers (Coming soon)</div>} />
+              <Route path="aarti-timings" element={<AartiTimingsManagement />} />
+              <Route path="announcements" element={<AnnouncementsManagement />} />
+              <Route path="volunteers" element={<VolunteersManagement />} />
+              <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow"><h2 className="text-2xl font-bold mb-4">Gallery Management</h2><p>File upload functionality will be added in next update</p></div>} />
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
           </Routes>
