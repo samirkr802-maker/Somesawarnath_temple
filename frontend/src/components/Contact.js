@@ -5,6 +5,9 @@ import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
 import { useLanguage } from '../context/LanguageContext';
 import { toast } from 'sonner';
+import axios from 'axios';
+
+const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
 const Contact = () => {
   const { language } = useLanguage();
@@ -14,17 +17,33 @@ const Contact = () => {
     phone: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    // Mock submission
-    console.log('Form submitted:', formData);
-    toast.success(
-      language === 'en' 
-        ? 'Thank you! Your message has been received.' 
-        : 'धन्यवाद! आपका संदेश प्राप्त हो गया है।'
-    );
-    setFormData({ name: '', email: '', phone: '', message: '' });
+    setIsSubmitting(true);
+
+    try {
+      const response = await axios.post(`${BACKEND_URL}/api/contact`, formData);
+      
+      if (response.data.success) {
+        toast.success(
+          language === 'en' 
+            ? 'Thank you! Your message has been received.' 
+            : 'धन्यवाद! आपका संदेश प्राप्त हो गया है।'
+        );
+        setFormData({ name: '', email: '', phone: '', message: '' });
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      toast.error(
+        language === 'en' 
+          ? 'Failed to send message. Please try again.' 
+          : 'संदेश भेजने में विफल। कृपया पुनः प्रयास करें।'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e) => {
@@ -128,6 +147,7 @@ const Contact = () => {
                   required
                   placeholder={language === 'en' ? 'Your name' : 'आपका नाम'}
                   className="w-full"
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -143,6 +163,7 @@ const Contact = () => {
                   required
                   placeholder={language === 'en' ? 'your@email.com' : 'आपका@ईमेल.com'}
                   className="w-full"
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -157,6 +178,7 @@ const Contact = () => {
                   onChange={handleChange}
                   placeholder={language === 'en' ? 'Your phone number' : 'आपका फोन नंबर'}
                   className="w-full"
+                  disabled={isSubmitting}
                 />
               </div>
 
@@ -172,15 +194,22 @@ const Contact = () => {
                   rows={5}
                   placeholder={language === 'en' ? 'Your message...' : 'आपका संदेश...'}
                   className="w-full"
+                  disabled={isSubmitting}
                 />
               </div>
 
               <Button
                 type="submit"
+                disabled={isSubmitting}
                 className="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-semibold py-6 rounded-lg hover:shadow-lg transition-all flex items-center justify-center space-x-2"
               >
                 <Send className="h-5 w-5" />
-                <span>{language === 'en' ? 'Send Message' : 'संदेश भेजें'}</span>
+                <span>
+                  {isSubmitting 
+                    ? (language === 'en' ? 'Sending...' : 'भेजा जा रहा है...')
+                    : (language === 'en' ? 'Send Message' : 'संदेश भेजें')
+                  }
+                </span>
               </Button>
             </form>
           </div>
