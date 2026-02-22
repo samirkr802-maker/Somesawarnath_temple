@@ -123,15 +123,25 @@ const Header = () => {
         {isMenuOpen && (
           <nav className="lg:hidden py-4 border-t">
             <div className="flex flex-col space-y-3">
-              {navItems[language].map((item) => (
+              {navItems[language].map((item, index) => (
                 <button
-                  key={item.href}
-                  onClick={() => scrollToSection(item.href)}
+                  key={index}
+                  onClick={() => handleNavClick(item)}
                   className="text-left text-gray-700 hover:text-orange-600 font-medium py-2 transition-colors"
                 >
                   {item.name}
                 </button>
               ))}
+              <Button
+                className="bg-orange-600 hover:bg-orange-700 mt-2"
+                onClick={() => {
+                  navigate('/donate');
+                  setIsMenuOpen(false);
+                }}
+              >
+                <Heart className="h-4 w-4 mr-2" />
+                {language === 'en' ? 'Donate' : 'दान करें'}
+              </Button>
             </div>
           </nav>
         )}
