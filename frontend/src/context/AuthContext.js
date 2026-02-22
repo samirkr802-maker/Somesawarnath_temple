@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
 import axios from 'axios';
 
 const AuthContext = createContext();
@@ -18,6 +18,23 @@ export const AuthProvider = ({ children }) => {
   const [token, setToken] = useState(localStorage.getItem('admin_token'));
   const [loading, setLoading] = useState(true);
 
+  const fetchCurrentUser = useCallback(async () => {
+    try {
+      const response = await axios.get(`${BACKEND_URL}/api/admin/auth/me`);
+      if (response.data.success) {
+        setUser(response.data.user);
+      }
+    } catch (error) {
+      console.error('Error fetching user:', error);
+      setToken(null);
+      setUser(null);
+      localStorage.removeItem('admin_token');
+      delete axios.defaults.headers.common['Authorization'];
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   // Configure axios defaults
   useEffect(() => {
     if (token) {
@@ -26,21 +43,7 @@ export const AuthProvider = ({ children }) => {
     } else {
       setLoading(false);
     }
-  }, [token]);
-
-  const fetchCurrentUser = async () => {
-    try {
-      const response = await axios.get(`${BACKEND_URL}/api/admin/auth/me`);
-      if (response.data.success) {
-        setUser(response.data.user);
-      }
-    } catch (error) {
-      console.error('Error fetching user:', error);
-      logout();
-    } finally {
-      setLoading(false);
-    }
-  };
+  }, [token, fetchCurrentUser]);
 
   const login = async (email, password) => {
     try {
