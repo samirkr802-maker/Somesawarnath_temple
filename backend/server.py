@@ -9,6 +9,7 @@ from routes.temple import router as temple_router
 from routes.admin_auth import router as admin_auth_router
 from routes.admin_crud import router as admin_crud_router
 from routes.donations import router as donations_router
+from routes.cloudinary_upload import router as cloudinary_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
@@ -48,6 +49,9 @@ api_router.include_router(admin_auth_router, prefix="/admin/auth", tags=["Admin 
 
 # Include admin CRUD routes
 api_router.include_router(admin_crud_router, prefix="/admin", tags=["Admin"])
+
+# Include Cloudinary upload routes
+api_router.include_router(cloudinary_router, prefix="/cloudinary", tags=["Cloudinary"])
 
 # Include the router in the main app
 app.include_router(api_router)
