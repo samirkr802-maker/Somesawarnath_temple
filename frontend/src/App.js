@@ -14,6 +14,9 @@ import Directions from "./components/Directions";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import DonatePage from "./pages/DonatePage";
+import EventsPage from "./pages/EventsPage";
+import BlogPage from "./pages/BlogPage";
+import LiveDarshanPage from "./pages/LiveDarshanPage";
 import AdminLogin from "./components/admin/AdminLogin";
 import AdminLayout from "./components/admin/AdminLayout";
 import DashboardHome from "./components/admin/DashboardHome";
@@ -53,11 +56,16 @@ function App() {
             <Route path="/" element={<PublicWebsite />} />
             
             {/* Public Donation Page */}
-            <Route path="/donate" element={
-              <LanguageProvider>
-                <DonatePage />
-              </LanguageProvider>
-            } />
+            <Route path="/donate" element={<DonatePage />} />
+            
+            {/* Public Events Page */}
+            <Route path="/events" element={<EventsPage />} />
+            
+            {/* Public Blog Page */}
+            <Route path="/blog" element={<BlogPage />} />
+            
+            {/* Public Live Darshan Page */}
+            <Route path="/live-darshan" element={<LiveDarshanPage />} />
             
             {/* Admin Login */}
             <Route path="/admin/login" element={<AdminLogin />} />
