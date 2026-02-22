@@ -8,6 +8,7 @@ from models import (
     NewsletterResponse
 )
 from motor.motor_asyncio import AsyncIOMotorClient
+from email_service import send_contact_form_notification
 import os
 from datetime import datetime
 import logging
@@ -45,6 +46,24 @@ async def submit_contact_form(form_data: ContactFormCreate):
         
         if result.inserted_id:
             logger.info(f"Contact form submitted by {form_data.email}")
+            
+            # Send email notification to admin
+            try:
+                admin_email = os.environ.get("TEMPLE_EMAIL", "admin@someshwarnath.org")
+                send_contact_form_notification(
+                    admin_email=admin_email,
+                    form_data={
+                        "name": form_data.name,
+                        "email": form_data.email,
+                        "phone": form_data.phone or "Not provided",
+                        "message": form_data.message
+                    }
+                )
+                logger.info(f"Contact form notification sent to admin")
+            except Exception as email_error:
+                logger.error(f"Failed to send contact form notification: {str(email_error)}")
+                # Don't fail the form submission if email fails
+            
             return ContactFormResponse(
                 success=True,
                 message="Thank you! Your message has been received. We will contact you soon.",
