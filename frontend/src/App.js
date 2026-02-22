@@ -18,6 +18,7 @@ import AdminLogin from "./components/admin/AdminLogin";
 import AdminLayout from "./components/admin/AdminLayout";
 import DashboardHome from "./components/admin/DashboardHome";
 import EventsManagement from "./components/admin/EventsManagement";
+import BlogManagement from "./components/admin/BlogManagement";
 import DonationsManagement from "./components/admin/DonationsManagement";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import { Toaster } from "./components/ui/sonner";
@@ -68,8 +69,8 @@ function App() {
             >
               <Route path="dashboard" element={<DashboardHome />} />
               <Route path="events" element={<EventsManagement />} />
+              <Route path="blogs" element={<BlogManagement />} />
               <Route path="donations" element={<DonationsManagement />} />
-              <Route path="blogs" element={<div className="p-8 bg-white rounded-lg shadow">Blog Management (Coming soon)</div>} />
               <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow">Gallery Management (Coming soon)</div>} />
               <Route path="aarti-timings" element={<div className="p-8 bg-white rounded-lg shadow">Aarti Timings (Coming soon)</div>} />
               <Route path="announcements" element={<div className="p-8 bg-white rounded-lg shadow">Announcements (Coming soon)</div>} />
