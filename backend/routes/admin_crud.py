@@ -451,3 +451,97 @@ async def get_dashboard_stats(current_user: dict = Depends(require_admin)):
     except Exception as e:
         logger.error(f"Error fetching dashboard stats: {str(e)}")
         raise HTTPException(status_code=500, detail="Error fetching dashboard statistics")
+
+# ============= GALLERY MANAGEMENT =============
+
+@router.get("/gallery")
+async def get_gallery_items(
+    skip: int = 0,
+    limit: int = 50,
+    category: Optional[str] = None,
+    current_user: dict = Depends(require_admin)
+):
+    """Get all gallery items"""
+    try:
+        db = get_db()
+        query = {}
+        if category:
+            query["category"] = category
+        
+        total = await db.gallery.count_documents(query)
+        items = await db.gallery.find(query, {"_id": 0}).sort("uploaded_at", -1).skip(skip).limit(limit).to_list(length=limit)
+        
+        return {"success": True, "total": total, "data": items}
+    except Exception as e:
+        logger.error(f"Error fetching gallery items: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error fetching gallery items")
+
+@router.post("/gallery", status_code=status.HTTP_201_CREATED)
+async def create_gallery_item(
+    item_data: GalleryItemCreate,
+    current_user: dict = Depends(require_admin)
+):
+    """Create new gallery item"""
+    try:
+        db = get_db()
+        gallery_item = GalleryItem(**item_data.dict(), uploaded_by=current_user["id"])
+        await db.gallery.insert_one(gallery_item.dict())
+        logger.info(f"Gallery item created by {current_user['email']}: {gallery_item.public_id}")
+        return {"success": True, "message": "Gallery item added successfully", "data": gallery_item}
+    except Exception as e:
+        logger.error(f"Error creating gallery item: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error creating gallery item")
+
+@router.put("/gallery/{item_id}")
+async def update_gallery_item(
+    item_id: str,
+    item_data: GalleryItemCreate,
+    current_user: dict = Depends(require_admin)
+):
+    """Update gallery item"""
+    try:
+        db = get_db()
+        result = await db.gallery.update_one(
+            {"id": item_id},
+            {"$set": item_data.dict()}
+        )
+        if result.modified_count == 0:
+            raise HTTPException(status_code=404, detail="Gallery item not found")
+        
+        logger.info(f"Gallery item updated: {item_id} by {current_user['email']}")
+        return {"success": True, "message": "Gallery item updated successfully"}
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error updating gallery item: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error updating gallery item")
+
+@router.delete("/gallery/{item_id}")
+async def delete_gallery_item(item_id: str, current_user: dict = Depends(require_admin)):
+    """Delete gallery item"""
+    try:
+        db = get_db()
+        
+        # Get the item to retrieve public_id for Cloudinary deletion
+        item = await db.gallery.find_one({"id": item_id}, {"_id": 0})
+        if not item:
+            raise HTTPException(status_code=404, detail="Gallery item not found")
+        
+        # Delete from database
+        result = await db.gallery.delete_one({"id": item_id})
+        
+        logger.info(f"Gallery item deleted: {item_id} by {current_user['email']}")
+        return {
+            "success": True, 
+            "message": "Gallery item deleted successfully",
+            "public_id": item.get("public_id"),
+            "resource_type": item.get("resource_type", "image")
+        }
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error deleting gallery item: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error deleting gallery item")
+    except Exception as e:
+        logger.error(f"Error fetching dashboard stats: {str(e)}")
+        raise HTTPException(status_code=500, detail="Error fetching dashboard statistics")
