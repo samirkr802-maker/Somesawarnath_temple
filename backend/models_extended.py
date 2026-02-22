@@ -181,6 +181,8 @@ class GalleryItemCreate(BaseModel):
     description: Optional[str] = None
     description_hi: Optional[str] = None
     media_url: str
+    public_id: str  # Cloudinary public_id for deletion
+    resource_type: str = "image"  # "image" or "video"
     media_type: MediaType
     category: Optional[str] = None
     album: Optional[str] = None
@@ -192,6 +194,8 @@ class GalleryItem(BaseModel):
     description: Optional[str]
     description_hi: Optional[str]
     media_url: str
+    public_id: str
+    resource_type: str = "image"
     thumbnail_url: Optional[str]
     media_type: MediaType
     category: Optional[str]
