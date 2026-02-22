@@ -13,10 +13,12 @@ import Gallery from "./components/Gallery";
 import Directions from "./components/Directions";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import DonatePage from "./pages/DonatePage";
 import AdminLogin from "./components/admin/AdminLogin";
 import AdminLayout from "./components/admin/AdminLayout";
 import DashboardHome from "./components/admin/DashboardHome";
 import EventsManagement from "./components/admin/EventsManagement";
+import DonationsManagement from "./components/admin/DonationsManagement";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import { Toaster } from "./components/ui/sonner";
 
@@ -45,6 +47,13 @@ function App() {
             {/* Public Website */}
             <Route path="/" element={<PublicWebsite />} />
             
+            {/* Public Donation Page */}
+            <Route path="/donate" element={
+              <LanguageProvider>
+                <DonatePage />
+              </LanguageProvider>
+            } />
+            
             {/* Admin Login */}
             <Route path="/admin/login" element={<AdminLogin />} />
             
@@ -59,12 +68,12 @@ function App() {
             >
               <Route path="dashboard" element={<DashboardHome />} />
               <Route path="events" element={<EventsManagement />} />
+              <Route path="donations" element={<DonationsManagement />} />
               <Route path="blogs" element={<div className="p-8 bg-white rounded-lg shadow">Blog Management (Coming soon)</div>} />
               <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow">Gallery Management (Coming soon)</div>} />
               <Route path="aarti-timings" element={<div className="p-8 bg-white rounded-lg shadow">Aarti Timings (Coming soon)</div>} />
               <Route path="announcements" element={<div className="p-8 bg-white rounded-lg shadow">Announcements (Coming soon)</div>} />
               <Route path="volunteers" element={<div className="p-8 bg-white rounded-lg shadow">Volunteers (Coming soon)</div>} />
-              <Route path="donations" element={<div className="p-8 bg-white rounded-lg shadow">Donations (Coming soon)</div>} />
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
           </Routes>
