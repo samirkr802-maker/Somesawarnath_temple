@@ -5,11 +5,11 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Textarea } from '../components/ui/textarea';
 import { toast } from 'sonner';
-import { useLanguage } from '../context/LanguageContext';
+import { LanguageProvider, useLanguage } from '../context/LanguageContext';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
-const DonatePage = () => {
+const DonatePageContent = () => {
   const { language } = useLanguage();
   const [step, setStep] = useState(1); // 1: Form, 2: Payment, 3: Success
   const [loading, setLoading] = useState(false);
