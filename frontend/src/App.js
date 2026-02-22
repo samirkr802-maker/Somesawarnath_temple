@@ -16,6 +16,7 @@ import Footer from "./components/Footer";
 import AdminLogin from "./components/admin/AdminLogin";
 import AdminLayout from "./components/admin/AdminLayout";
 import DashboardHome from "./components/admin/DashboardHome";
+import EventsManagement from "./components/admin/EventsManagement";
 import ProtectedRoute from "./components/admin/ProtectedRoute";
 import { Toaster } from "./components/ui/sonner";
 
@@ -57,13 +58,13 @@ function App() {
               }
             >
               <Route path="dashboard" element={<DashboardHome />} />
-              <Route path="events" element={<div className="p-8 bg-white rounded-lg shadow">Events Management (Coming in next update)</div>} />
-              <Route path="blogs" element={<div className="p-8 bg-white rounded-lg shadow">Blog Management (Coming in next update)</div>} />
-              <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow">Gallery Management (Coming in next update)</div>} />
-              <Route path="aarti-timings" element={<div className="p-8 bg-white rounded-lg shadow">Aarti Timings (Coming in next update)</div>} />
-              <Route path="announcements" element={<div className="p-8 bg-white rounded-lg shadow">Announcements (Coming in next update)</div>} />
-              <Route path="volunteers" element={<div className="p-8 bg-white rounded-lg shadow">Volunteers (Coming in next update)</div>} />
-              <Route path="donations" element={<div className="p-8 bg-white rounded-lg shadow">Donations (Coming in next update)</div>} />
+              <Route path="events" element={<EventsManagement />} />
+              <Route path="blogs" element={<div className="p-8 bg-white rounded-lg shadow">Blog Management (Coming soon)</div>} />
+              <Route path="gallery" element={<div className="p-8 bg-white rounded-lg shadow">Gallery Management (Coming soon)</div>} />
+              <Route path="aarti-timings" element={<div className="p-8 bg-white rounded-lg shadow">Aarti Timings (Coming soon)</div>} />
+              <Route path="announcements" element={<div className="p-8 bg-white rounded-lg shadow">Announcements (Coming soon)</div>} />
+              <Route path="volunteers" element={<div className="p-8 bg-white rounded-lg shadow">Volunteers (Coming soon)</div>} />
+              <Route path="donations" element={<div className="p-8 bg-white rounded-lg shadow">Donations (Coming soon)</div>} />
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
             </Route>
           </Routes>
